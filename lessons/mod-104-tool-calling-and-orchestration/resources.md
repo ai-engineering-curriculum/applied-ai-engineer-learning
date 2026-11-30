@@ -9,7 +9,7 @@ Curated primary sources for the topics covered in the chapters. Standards, provi
 - **OpenAI — Structured Outputs** — `strict: true` on function tools and JSON-schema-constrained decoding. `https://platform.openai.com/docs/guides/structured-outputs`.
 - **OpenAI — Responses API** — the newer stateful interface; tool declaration and hosted tools. `https://platform.openai.com/docs/api-reference/responses`.
 - **Google Gemini — Function calling** — `tools[i].functionDeclarations` in the Gemini API. `https://ai.google.dev/gemini-api/docs/function-calling`.
-- **AWS Bedrock — Tool use in Converse API** — Converse `toolConfig` for cross-provider tool-use shapes on Bedrock. `https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html`. <!-- needs-research: confirm the current canonical URL — Bedrock renames sections often. -->
+- **AWS Bedrock — Tool use** — cross-provider tool-use shapes on Bedrock, covering client-side tool use (Converse `toolConfig`, Responses, Chat Completions, InvokeModel) and server-side tool use. `https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html`.
 
 ## JSON Schema and typed-argument sources ([chapter 01](01-tool-schema-and-side-effect-boundaries.md))
 
@@ -25,7 +25,7 @@ Curated primary sources for the topics covered in the chapters. Standards, provi
 
 - **Stripe — Idempotent requests** — the canonical reference for idempotency-key semantics on a public API. `https://docs.stripe.com/api/idempotent_requests`.
 - **Stripe — Designing robust and predictable APIs with idempotency** (engineering blog) — the design essay behind the semantics above. `https://stripe.com/blog/idempotency`.
-- **AWS — Building idempotency into APIs** — AWS's reference material on the pattern. `https://docs.aws.amazon.com/prescriptive-guidance/latest/idempotency-in-apis/introduction.html`. <!-- needs-research: confirm canonical URL for the AWS Prescriptive Guidance idempotency guide. -->
+- **AWS Well-Architected Framework — REL04-BP04: Make mutating operations idempotent** — AWS's reference guidance on idempotent mutating API operations. `https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_prevent_interaction_failure_idempotent.html`.
 - **IETF draft — The Idempotency-Key HTTP Header Field** — the proposed standardisation of the header. `https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/`.
 - **RFC 9110 — HTTP Semantics** — the definition of "idempotent method" and the retry semantics permitted by each HTTP method. `https://www.rfc-editor.org/rfc/rfc9110`.
 - **Google Cloud — API design guide: idempotency** — the pattern applied to Google's APIs. `https://cloud.google.com/apis/design/design_patterns#request_identification`.
@@ -46,21 +46,21 @@ Curated primary sources for the topics covered in the chapters. Standards, provi
 - **`modelcontextprotocol/python-sdk`** — Python reference implementation of the protocol. `https://github.com/modelcontextprotocol/python-sdk`.
 - **`modelcontextprotocol/typescript-sdk`** — TypeScript reference implementation. `https://github.com/modelcontextprotocol/typescript-sdk`.
 - **`modelcontextprotocol/servers`** — reference MCP servers (filesystem, git, Slack, Postgres, others) — useful as read-throughs, not always production-ready. `https://github.com/modelcontextprotocol/servers`.
-- **MCP — Transports documentation** — the current transport list (stdio, Streamable HTTP; legacy HTTP+SSE). `https://modelcontextprotocol.io/docs/concepts/transports`. <!-- needs-research: confirm the URL and section title against the current spec version — MCP moves fast. -->
-- **MCP — Authorization** — the authorization spec for hosted servers. `https://modelcontextprotocol.io/specification/basic/authorization`. <!-- needs-research: MCP's auth section was in flux (OAuth 2.1 dynamic client registration); pin the current URL and version. -->
+- **MCP — Transports documentation** — the current transport list (stdio, Streamable HTTP; HTTP+SSE deprecated since protocol version 2025-03-26). `https://modelcontextprotocol.io/specification/2026-07-28/basic/transports`.
+- **MCP — Authorization** — the authorization spec for hosted servers, based on OAuth 2.1 with RFC 9728 Protected Resource Metadata and Client ID Metadata Documents (Dynamic Client Registration retained for backward compatibility). `https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization`.
 - **JSON-RPC 2.0 specification** — the wire protocol MCP builds on. `https://www.jsonrpc.org/specification`.
 - **Anthropic — Introducing the Model Context Protocol** (announcement) — the launch essay framing why the protocol exists. `https://www.anthropic.com/news/model-context-protocol`.
 - **`langchain-mcp-adapters`** — LangChain's MCP client integration; consumed inside LangGraph nodes. `https://github.com/langchain-ai/langchain-mcp-adapters`.
-- **OpenAI — Remote MCP support (Responses API and Agents SDK)** — how OpenAI's Agents surface consumes MCP. `https://platform.openai.com/docs/mcp`. <!-- needs-research: confirm the current OpenAI MCP docs URL — the section was renamed after initial launch. -->
+- **OpenAI — Building MCP servers for plugins and API integrations** — how OpenAI's surfaces (ChatGPT plugins, deep research, and the Responses API) consume MCP. `https://developers.openai.com/api/docs/mcp`.
 
 ## Anthropic Claude Agent SDK ([chapter 04](04-orchestrating-with-langgraph-and-agent-sdks.md))
 
-- **Claude Agent SDK — Overview** — Anthropic's harness for Messages-API agents, successor to the original Claude Code SDK. `https://docs.anthropic.com/en/api/agent-sdk/overview`. <!-- needs-research: pin the current canonical URL — Anthropic reorganised the developer docs around Agent SDK. -->
+- **Claude Agent SDK — Overview** — Anthropic's harness for Messages-API agents, successor to the original Claude Code SDK. `https://code.claude.com/docs/en/agent-sdk/overview`.
 - **`anthropic-ai/claude-agent-sdk-python`** — Python SDK repository, examples, and issue tracker. `https://github.com/anthropics/claude-agent-sdk-python`.
-- **Claude Agent SDK — Hooks reference** — `PreToolUse`, `PostToolUse`, stop-condition hooks used in the chapter examples. `https://docs.anthropic.com/en/docs/agents-and-tools/agent-sdk/hooks`. <!-- needs-research: confirm URL and hook names against current SDK version. -->
-- **Claude Agent SDK — MCP integration** — configuring MCP servers inside a Claude Agent SDK host. `https://docs.anthropic.com/en/docs/agents-and-tools/agent-sdk/mcp`. <!-- needs-research: same caveat — pin current URL. -->
+- **Claude Agent SDK — Hooks reference** — `PreToolUse`, `PostToolUse`, and session-lifecycle hooks used in the chapter examples. `https://code.claude.com/docs/en/agent-sdk/hooks`.
+- **Claude Agent SDK — MCP integration** — configuring MCP servers inside a Claude Agent SDK host. `https://code.claude.com/docs/en/agent-sdk/mcp`.
 - **Anthropic — Building effective AI agents** (engineering blog) — architectural framing on when to reach for an agent vs. a workflow. `https://www.anthropic.com/engineering/building-effective-agents`.
-- **Anthropic — How to build an agent with the Claude Agent SDK** — a walkthrough. `https://www.anthropic.com/engineering/claude-agent-sdk-guide`. <!-- needs-research: confirm URL and title. -->
+- **Anthropic — Building agents with the Claude Agent SDK** — a walkthrough of the three-phase (gather context, take action, verify) agent loop using a worked email-agent example. `https://claude.com/blog/building-agents-with-the-claude-agent-sdk`.
 
 ## OpenAI Agents SDK ([chapter 04](04-orchestrating-with-langgraph-and-agent-sdks.md))
 
@@ -70,7 +70,7 @@ Curated primary sources for the topics covered in the chapters. Standards, provi
 - **OpenAI Agents SDK — Tracing and traces.openai.com** — the built-in trace surface. `https://openai.github.io/openai-agents-python/tracing/`.
 - **OpenAI Agents SDK — Guardrails** — parallel input / output checks. `https://openai.github.io/openai-agents-python/guardrails/`.
 - **OpenAI Agents SDK — Handoffs** — agent-to-agent transfer. `https://openai.github.io/openai-agents-python/handoffs/`.
-- **OpenAI — A practical guide to building agents** (developer blog / whitepaper) — the framing OpenAI publishes alongside the SDK. `https://cdn.openai.com/business-guides/practical-guide-to-building-agents.pdf`. <!-- needs-research: confirm current stable URL — OpenAI moves whitepapers between the blog and the docs. -->
+- **OpenAI — A practical guide to building agents** (whitepaper) — the framing OpenAI publishes alongside the SDK. `https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf`.
 
 ## LangGraph and LangChain ([chapter 04](04-orchestrating-with-langgraph-and-agent-sdks.md))
 
@@ -128,7 +128,7 @@ Curated primary sources for the topics covered in the chapters. Standards, provi
 - **NIST AI 600-1 — Generative AI Profile** — the GenAI-specific companion to the RMF. `https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf`.
 - **MITRE ATLAS** — adversarial tactics / techniques catalog for ML systems, including LLM-integrated systems. `https://atlas.mitre.org/`.
 - **Simon Willison — Prompt injection tag** — practitioner reference for prompt-injection failure modes at the tool-description and result surfaces. `https://simonwillison.net/tags/prompt-injection/`.
-- **Anthropic — Claude tool-use prompt injection guidance** — the official framing on injection through tool results. `https://docs.anthropic.com/en/docs/build-with-claude/tool-use#security-considerations`. <!-- needs-research: confirm the current URL / anchor. -->
+- **Anthropic — Mitigate jailbreaks and prompt injections** — the official framing on direct and indirect prompt injection, including injection through tool results. `https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks`.
 - **OAuth 2.1 (draft)** — the auth framework MCP's hosted-server flow builds on. `https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1`.
 
 ## Secondary and background reading

@@ -226,7 +226,7 @@ Whichever numbers you pick, the discipline is:
 A few provider-specific things to know when you wire the counters.
 
 - **Anthropic Messages** — response includes `usage.input_tokens` and `usage.output_tokens`. Prompt caching populates `cache_creation_input_tokens` and `cache_read_input_tokens`; the dollar-price map must treat cached reads at the discounted rate.
-- **OpenAI Chat / Responses** — response includes `usage.prompt_tokens`, `usage.completion_tokens`, `usage.total_tokens`. Cached input tokens surface separately as `usage.prompt_tokens_details.cached_tokens`. The Responses API's built-in tools (web search, file search) have their own metered pricing; check the current pricing docs. <!-- needs-research: pin the current field name for cached-input tokens in the OpenAI SDK — the shape has moved between versions. -->
+- **OpenAI Chat / Responses** — response includes `usage.prompt_tokens`, `usage.completion_tokens`, `usage.total_tokens`. Cached input tokens surface separately as `usage.prompt_tokens_details.cached_tokens` ([OpenAI — Prompt Caching](https://platform.openai.com/docs/guides/prompt-caching)). The Responses API's built-in tools (web search, file search) have their own metered pricing; check the current pricing docs.
 - **Google Gemini** — response includes `usage_metadata.prompt_token_count`, `usage_metadata.candidates_token_count`, `usage_metadata.total_token_count`.
 - **Streamed responses** — every provider streams usage in the final event, not in intermediate deltas. The reactive counter updates on stream completion, not per-chunk.
 

@@ -28,7 +28,7 @@ The specification supports a small set of transports. Which you pick shapes depl
 
 - **`stdio`** — the server runs as a child process, communicating on stdin/stdout. Zero network, natural for local developer tools (IDE agents, CLI utilities), fine for embedded plugins in an on-device or single-user context. Not appropriate for a multi-tenant SaaS surface because you cannot cleanly share a subprocess across tenants.
 - **`Streamable HTTP`** — the current network transport in the specification. A single HTTP endpoint that speaks JSON-RPC, with server-sent events for streaming responses. Deploy behind your usual API gateway, auth layer, and rate limiter. This is what a multi-tenant product agent uses to talk to a hosted MCP server (yours or a vendor's).
-- **`HTTP + SSE` (legacy)** — the original network transport. Present in some clients and servers for backward compatibility, but new deployments should target Streamable HTTP. <!-- needs-research: confirm the current specification's transport list and deprecation status — MCP is on a fast versioning cadence and the transport table has changed at least once. -->
+- **`HTTP + SSE` (legacy)** — the original network transport from protocol version 2024-11-05. Formally deprecated since protocol version 2025-03-26; present in some clients and servers for backward compatibility, but new deployments should target Streamable HTTP ([MCP specification 2026-07-28, Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#http-sse-transport-2024-11-05)).
 
 Rule of thumb:
 
@@ -63,7 +63,7 @@ Every tool call returns a structured payload plus content blocks. Model-visible 
 
 ### Host → server: the request context
 
-Every call carries request context — auth, tenant, trace ID, per-request budget. The specification supports auth via the standard HTTP auth headers, and there is an OAuth-flavored authorisation flow for hosted servers; the exact shape and grant types you need depend on the current spec version and server. <!-- needs-research: pin the current specification's authorization section version (OAuth 2.1 dynamic client registration was the direction of travel as of this writing). -->
+Every call carries request context — auth, tenant, trace ID, per-request budget. The specification supports auth via the standard HTTP `Authorization: Bearer` header, and defines an OAuth 2.1-based authorisation flow for hosted servers, with resource-server discovery via OAuth 2.0 Protected Resource Metadata (RFC 9728) and client registration via Client ID Metadata Documents or Dynamic Client Registration (the specification's Dynamic Client Registration path is now deprecated in favour of Client ID Metadata Documents) ([MCP specification 2026-07-28, Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)). The exact grant types you need depend on the current spec version and server.
 
 The critical rule: **the host, not the server, is the source of truth for who is calling**. If the server offers a per-user API key, it is the host that mints or holds the credential and passes it in per request. Storing the API key in the server means "anyone with a client that can talk to the server can do anything the API key permits" — a broken model for a multi-tenant product.
 
