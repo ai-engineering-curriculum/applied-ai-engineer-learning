@@ -2,23 +2,23 @@
 
 AI Engineering Curriculum · Level 30 · [learning](https://github.com/ai-engineering-curriculum/applied-ai-engineer-learning) · [solutions](https://github.com/ai-engineering-curriculum/applied-ai-engineer-solutions)
 
-_Generated 2026-11-29 by `aicg org completeness`._
+_Generated 2026-12-06 by `aicg org completeness`._
 
-**Overall: 96%**
+**Overall: 99%**
 
 | | Progress | Count |
 |---|---|---|
 | Learning | `██████████` 100% | 12/12 modules complete |
-| Solutions | `█████████░` 91% | 53/58 exercises solved |
+| Solutions | `██████████` 98% | 57/58 exercises solved |
 
 ## Modules
 
 | Module | Status | Words | Chapters | Exercises | Quiz | Solutions |
 |---|---|---|---|---|---|---|
 | `mod-101-applied-ai-foundations-and-feature-design` | ✅ Complete | 15,721 | 5 | 4 | — | 4/4 |
-| `mod-102-production-prompting-and-structured-outputs` | ✅ Complete | 21,252 | 5 | 5 | — | 0/5 |
+| `mod-102-production-prompting-and-structured-outputs` | ✅ Complete | 21,252 | 5 | 5 | — | 4/5 |
 | `mod-103-rag-integration-in-product` | ✅ Complete | 21,715 | 5 | 4 | — | 4/4 |
-| `mod-104-tool-calling-and-orchestration` | ✅ Complete | 28,399 | 5 | 5 | — | 5/5 |
+| `mod-104-tool-calling-and-orchestration` | ✅ Complete | 28,294 | 5 | 5 | — | 5/5 |
 | `mod-105-shipping-product-agents` | ✅ Complete | 31,562 | 5 | 5 | — | 5/5 |
 | `mod-106-feature-side-evaluation` | ✅ Complete | 24,660 | 5 | 5 | — | 5/5 |
 | `mod-107-guardrails-and-safety-on-the-surface` | ✅ Complete | 27,980 | 5 | 5 | — | 5/5 |
