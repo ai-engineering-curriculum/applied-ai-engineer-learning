@@ -29,7 +29,7 @@ Concrete consequences:
 - **Minimum prefix size.** Below roughly a thousand tokens of shared prefix, caching does not apply. Very small system prompts do not benefit; padding to reach the threshold is not a productive optimisation — restructure the surface if you're spending that much effort.
 - **TTL is short and idle-driven.** A prefix that is not requested again inside its idle window is evicted. Long-tail traffic on niche prompts does not stay cached.
 
-Consult the OpenAI Prompt Caching docs for the current byte-boundary and TTL numbers; they've shifted at least once. <!-- needs-research: pin the current cache prefix minimum (in tokens) and idle TTL from the live OpenAI Prompt Caching docs page and cite the exact section title. -->
+OpenAI's current [Prompt Caching](https://platform.openai.com/docs/guides/prompt-caching) guide documents a minimum cacheable prefix length of 1,024 tokens (section "Minimum cacheable token length") and an idle-eviction TTL that ranges from a few minutes on earlier models up to roughly 30 minutes on current generations, with longer retention available on the Responses API (section "Cache lifetime"). Consult the live page before pinning behaviour.
 
 ### Anthropic — explicit `cache_control` breakpoints
 
@@ -40,9 +40,7 @@ Consequences:
 - **You pick the layers.** A typical layering: (1) a stable system prompt (policy + role + rubric), (2) a slower-moving tool schema block, (3) a slower-moving few-shot pack, (4) a stable-per-conversation retrieval context. Each gets a breakpoint. When the user turn changes, layers 1–4 are all cache hits.
 - **Ordering is still key.** The same rule applies: the fixed layers come first, in the order you marked them, and any per-request variability is *after* the last breakpoint.
 - **A write premium exists.** The first request that seeds a cache breakpoint costs a bit more than an uncached request; the subsequent cache-read cost is much lower. If a breakpoint is only ever hit once, you paid the premium for nothing — cache only what you actually re-use.
-- **TTL is short by default with a longer opt-in.** The default ephemeral TTL is a few minutes; a longer TTL is available at a higher write premium. Choose based on inter-request cadence, not "just in case."
-
-<!-- needs-research: confirm the current default and long-TTL numbers on Anthropic's Prompt Caching docs; both have been adjusted since the feature launched. -->
+- **TTL is short by default with a longer opt-in.** The current Anthropic [Prompt caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) docs pin the default ephemeral TTL at 5 minutes (cache writes billed at 1.25× the base input rate) and a 1-hour opt-in TTL (2× write rate); cache reads bill at 0.1× the base input rate. Choose based on inter-request cadence, not "just in case."
 
 ### Google Gemini — context caching (explicit, TTL, name-referenced)
 
@@ -55,7 +53,7 @@ Consequences:
 - **Minimum size is real.** There is a minimum token count below which content is not cacheable at all. It's larger than you'd guess and worth checking against your actual system-prompt length.
 - **Billing splits.** Cached input is billed at a discount but there is a per-hour storage charge tied to the TTL. A long-lived cache for content that is used only occasionally can cost more than not caching at all.
 
-<!-- needs-research: pin the current Gemini context-caching minimum-token count, storage-charge model, and the exact API surface name for the current API generation. -->
+The API surface is the `CachedContent` resource (`cachedContents.create` on the Gemini API, `GenAiCacheServiceClient`/`CachedContent` on Vertex AI); the minimum cacheable token count varies by model (see Vertex AI's [Context caching overview](https://cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview)).
 
 ### AWS Bedrock — provider-specific, exposed through model-specific fields
 
@@ -63,7 +61,7 @@ Bedrock does not have a single unified caching API. Caching semantics come from 
 
 Bedrock also exposes **prompt management** — a separate feature that stores versioned prompts as named resources and returns them at request time. That is a version-control feature (chapter 05), not a caching feature; do not conflate them.
 
-<!-- needs-research: confirm which model families on Bedrock currently support prompt caching, and whether Bedrock's cross-provider caching semantics have converged since launch. -->
+The current [Bedrock Prompt caching](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html) page lists explicit-caching support for Anthropic Claude (via `cache_control` / `cachePoint`), Amazon Nova (via `cachePoint`), and OpenAI GPT models on Bedrock (via `prompt_cache_breakpoint`), alongside implicit prefix caching on several of the same families — so field names, TTL options, and whether caching requires opt-in still differ by provider, and a router has to code around each surface.
 
 ### Cross-provider summary
 

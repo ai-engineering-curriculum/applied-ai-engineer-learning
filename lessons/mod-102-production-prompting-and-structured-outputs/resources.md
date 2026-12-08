@@ -4,10 +4,10 @@ Curated primary sources for the topics covered in the chapters. Standards and pr
 
 ## Prompt caching — the four majors ([chapter 01](01-cache-aware-prompt-design.md))
 
-- **OpenAI — *Prompt Caching* guide** — automatic prefix caching, minimum shared-prefix size, cached-token accounting on the response. `https://platform.openai.com/docs/guides/prompt-caching`. <!-- needs-research: verify the current URL and confirm the minimum-tokens number and TTL in the live guide. -->
+- **OpenAI — *Prompt Caching* guide** — automatic prefix caching with a 1,024-token minimum cacheable prefix and short idle-eviction TTL (minutes on earlier models, up to ~30 minutes on current generations, extended options on the Responses API). `https://platform.openai.com/docs/guides/prompt-caching`.
 - **Anthropic — *Prompt caching* docs** — explicit `cache_control` breakpoints (up to 4), ephemeral TTL defaults, longer-TTL opt-in, write premium and read discount. `https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching`.
 - **Google Gemini — *Context caching* (Vertex AI)** — `CachedContent` resource, name-referenced, per-hour storage billing, minimum tokens. `https://cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview`.
-- **AWS Bedrock — *Prompt caching*** — model-specific caching semantics on Bedrock (Claude uses Anthropic breakpoints; other model families vary). `https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html`. <!-- needs-research: confirm which model families currently support prompt caching on Bedrock and whether the semantics have converged across them. -->
+- **AWS Bedrock — *Prompt caching*** — model-specific caching semantics on Bedrock; the current page lists explicit-caching support for Anthropic Claude (`cache_control` / `cachePoint`), Amazon Nova (`cachePoint`), and OpenAI GPT models (`prompt_cache_breakpoint`), plus implicit prefix caching on several of the same families — the per-provider field names and TTL options still differ. `https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html`.
 - **Anthropic Cookbook — *Prompt caching examples*** — worked examples of long-context caching in Python / TypeScript SDKs. `https://github.com/anthropics/anthropic-cookbook`.
 
 ## JSON mode, function calling, and Structured Outputs ([chapter 02](02-schema-safe-structured-outputs.md))
@@ -24,8 +24,8 @@ Curated primary sources for the topics covered in the chapters. Standards and pr
 
 ## Constrained decoding on self-hosted inference
 
-- **vLLM — *Guided decoding*** — vLLM's structured / guided output support (Outlines, xgrammar backends). `https://docs.vllm.ai/en/latest/features/structured_outputs.html`. <!-- needs-research: verify current URL and the list of guided-decoding backends supported by the latest vLLM release. -->
-- **SGLang — *Structured outputs / constrained generation*** — SGLang's structured decoding surface. `https://docs.sglang.ai/backend/structured_outputs.html`. <!-- needs-research: pin current URL for SGLang's structured-outputs docs. -->
+- **vLLM — *Structured outputs*** — vLLM's structured / guided output support; current backends are `xgrammar` and `guidance` (selectable, with `auto` as the default), after `lm-format-enforcer` was removed in v0.35.0. `https://docs.vllm.ai/en/latest/features/structured_outputs.html`.
+- **SGLang — *Structured Outputs*** — SGLang's structured decoding surface (XGrammar, Outlines, and Llguidance grammar backends). `https://docs.sglang.ai/advanced_features/structured_outputs.html`.
 - **Text Generation Inference (TGI) — *Guidance*** — Hugging Face TGI's guidance / grammar support. `https://huggingface.co/docs/text-generation-inference/index`.
 - **`llguidance` and `xgrammar`** — grammar engines used by modern inference servers. `https://github.com/microsoft/llguidance` and `https://github.com/mlc-ai/xgrammar`.
 
@@ -34,7 +34,7 @@ Curated primary sources for the topics covered in the chapters. Standards and pr
 - **MDN — *Using server-sent events*** — canonical browser-side SSE reference. `https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events`.
 - **WHATWG HTML Living Standard — *Server-sent events*** — the SSE spec. `https://html.spec.whatwg.org/multipage/server-sent-events.html`.
 - **RFC 6455 — *The WebSocket Protocol*** — the protocol spec. `https://www.rfc-editor.org/rfc/rfc6455`.
-- **OpenAI — *Streaming API responses*** — the current streaming guide (Chat Completions and Responses API). `https://platform.openai.com/docs/guides/streaming-responses`. <!-- needs-research: confirm canonical URL for the current streaming guide across Chat Completions and Responses; OpenAI has separated the two guides recently. -->
+- **OpenAI — *Streaming API responses*** — the current streaming guide; the canonical page now toggles between the Responses API and Chat Completions via an `?api-mode=` query parameter on the same URL. `https://platform.openai.com/docs/guides/streaming-responses` (Responses API view) and `https://platform.openai.com/docs/guides/streaming-responses?api-mode=chat` (Chat Completions view).
 - **Anthropic — *Streaming Messages* docs** — event types (`message_start`, `content_block_delta` with `input_json_delta`, etc.) and SDK patterns. `https://docs.anthropic.com/en/api/messages-streaming`.
 - **Starlette — *StreamingResponse* and *EventSourceResponse* (via `sse-starlette`)** — async SSE on ASGI. `https://www.starlette.io/responses/#streamingresponse` and `https://github.com/sysid/sse-starlette`.
 - **FastAPI — *Streaming responses*** — practical streaming with FastAPI on top of Starlette. `https://fastapi.tiangolo.com/advanced/custom-response/`.
@@ -50,12 +50,12 @@ Curated primary sources for the topics covered in the chapters. Standards and pr
 
 ## Prompt versioning, prompt registries, and rollback ([chapter 05](05-prompts-as-versioned-artefacts.md))
 
-- **AWS Bedrock — *Prompt management*** — Bedrock's provider-native prompt-versioning surface. `https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html`. <!-- needs-research: confirm canonical URL for Bedrock Prompt Management. -->
-- **Google Vertex AI — *Prompt management / Prompt Optimizer*** — Vertex's prompt versioning and optimisation surface. `https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-optimizer`. <!-- needs-research: pin the current canonical URL for the Vertex prompt-management surface. -->
+- **AWS Bedrock — *Prompt management*** — Bedrock's provider-native prompt-versioning surface ("Construct and store reusable prompts with Prompt management in Amazon Bedrock"). `https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html`.
+- **Google Vertex AI — *Prompt management*** — Vertex's prompt versioning surface (`vertexai.v1.prompts`; create, version, list, and deploy prompts in Vertex AI Studio or the Vertex AI SDK). `https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/prompt-classes`.
 - **LangSmith — *Prompt Hub* / *Prompts* docs** — LangChain's hosted prompt registry with versioning and eval integration. `https://docs.smith.langchain.com/prompt_engineering`.
 - **LangFuse — *Prompts* docs** — open-source LLM engineering platform with prompt versioning and rollout. `https://langfuse.com/docs/prompts/get-started`.
 - **PromptLayer — *Prompt Registry*** — prompt-versioning-focused product with A/B testing and rollback. `https://docs.promptlayer.com/features/prompt-registry`.
-- **Weights & Biases Weave — *Prompt management*** — W&B's LLM observability + prompt versioning surface. `https://weave-docs.wandb.ai/`. <!-- needs-research: confirm the current URL for Weave's prompt-management docs. -->
+- **Weights & Biases Weave — *Prompts*** — W&B's LLM observability + prompt versioning surface. `https://docs.wandb.ai/weave/guides/core-types/prompts`.
 - **Humanloop and Vellum** — commercial prompt-management + eval platforms; useful references for what a "full" registry offers. `https://humanloop.com/docs` and `https://docs.vellum.ai/`.
 
 ## Provider SDKs cited in code samples
