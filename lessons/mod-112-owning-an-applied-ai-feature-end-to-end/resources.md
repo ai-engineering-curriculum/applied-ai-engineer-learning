@@ -132,11 +132,11 @@ Primary-source references — official standards, canonical papers, provider doc
 
 ### Peer-role tracks (link-outs for scope alignment)
 
-- **`agentic-ai-engineer` track — org curriculum** — the peer track owning framework depth (LangGraph internals, OpenAI Agents / Claude Agent SDK internals, MCP nuance). <!-- needs-research: link the specific published track when available. -->
-- **`ai-eval-engineer` and `model-evaluation-engineer` tracks — org curriculum** — the peer tracks owning program-level eval and benchmark / statistical rigour. <!-- needs-research: link the specific published tracks when available. -->
-- **`ai-risk-engineer` track — org curriculum** — the peer track owning harm modelling, red-team programme, and adversarial dataset curation. <!-- needs-research: link the specific published track when available. -->
-- **`ai-infra-mlops` / `ai-infra-ml-platform` / `ai-infra-performance` / `ai-infra-security` tracks — org curriculum** — the peer tracks owning deploy, serving performance, and deep security. <!-- needs-research: link the specific published tracks when available. -->
-- **`ai-governance-analyst` track — org curriculum** — the peer track that composes the org-wide governance evidence from feature-level artefacts. <!-- needs-research: link the specific published track when available. -->
+- **`agentic-ai-engineer` track — org curriculum** — the peer track owning framework depth (LangGraph internals, OpenAI Agents / Claude Agent SDK internals, MCP nuance).
+- **`ai-eval-engineer` and `model-evaluation-engineer` tracks — org curriculum** — the peer tracks owning program-level eval and benchmark / statistical rigour.
+- **`ai-risk-engineer` track — org curriculum** — the peer track owning harm modelling, red-team programme, and adversarial dataset curation.
+- **`ai-infra-mlops` / `ai-infra-ml-platform` / `ai-infra-performance` / `ai-infra-security` tracks — org curriculum** — the peer tracks owning deploy, serving performance, and deep security.
+- **`ai-governance-analyst` track — org curriculum** — the peer track that composes the org-wide governance evidence from feature-level artefacts.
 
 ## Governance mapping — NIST AI RMF, EU AI Act, ISO/IEC 42001 (chapter 06)
 
@@ -145,16 +145,16 @@ Primary-source references — official standards, canonical papers, provider doc
 - **NIST — AI Risk Management Framework (AI RMF 1.0, January 2023)** — the primary voluntary framework the chapter's Map / Measure / Manage citation table cites. <https://www.nist.gov/itl/ai-risk-management-framework>
 - **NIST — AI RMF 1.0 core document (PDF)** — the AI RMF specification itself. <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf>
 - **NIST — AI RMF Playbook** — accompanying implementation guidance for practitioners. <https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook>
-- **NIST — Generative AI Profile (AI 600-1, July 2024)** — the GAI companion document specialising the AI RMF for generative-AI systems; the more directly-applicable document for LLM features. <!-- needs-research: verify the current published version of NIST AI 600-1 at publication time. --> <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
+- **NIST — Generative AI Profile (AI 600-1, July 2024)** — the GAI companion document specialising the AI RMF for generative-AI systems; the more directly-applicable document for LLM features. <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 - **NIST AI Resource Center (AIRC)** — the umbrella site that hosts current AI-RMF updates, crosswalks, and profile revisions. <https://airc.nist.gov/>
 
 ### EU AI Act
 
 - **EU — Regulation (EU) 2024/1689 (the AI Act) — official text on EUR-Lex** — the primary legal text. <https://eur-lex.europa.eu/eli/reg/2024/1689/oj>
-- **European Commission — AI Act landing page** — official overview of the Act, its risk categorisation, and staged applicability dates. <!-- needs-research: verify the current staged-applicability dates and any implementing acts published since the Act's entry into force. --> <https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai>
+- **European Commission — AI Act landing page** — official overview of the Act (entered into force 1 August 2024), its risk categorisation, and staged applicability (prohibited-practice provisions from 2 February 2025; GPAI obligations from 2 August 2025; the bulk of high-risk-system obligations from 2 August 2026; remaining product-safety-component obligations from 2 August 2027). <https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai>
 - **European AI Office** — the Commission body coordinating implementation, GPAI oversight, and codes of practice. <https://digital-strategy.ec.europa.eu/en/policies/ai-office>
 - **AI Act Explorer (Future of Life Institute)** — a searchable, article-by-article reader for the Act text; useful for locating the specific transparency articles the applied engineer maps. <https://artificialintelligenceact.eu/>
-- **AI Act — Article 50 (transparency obligations)** — the article containing the primary transparency obligations that most limited-risk LLM features are subject to. <!-- needs-research: confirm the current article numbering and cross-reference to any implementing acts at publication time. --> <https://artificialintelligenceact.eu/article/50/>
+- **AI Act — Article 50 (transparency obligations)** — the article containing the primary transparency obligations (AI-interaction disclosure, synthetic-content marking, emotion-recognition / biometric-categorisation notice, deepfake and AI-generated-text disclosure) that most limited-risk LLM features are subject to; enforceable from 2 August 2026. <https://artificialintelligenceact.eu/article/50/>
 
 ### ISO/IEC 42001
 
@@ -162,14 +162,14 @@ Primary-source references — official standards, canonical papers, provider doc
 - **ISO/IEC 23894:2023 — Information technology — Artificial intelligence — Guidance on risk management** — the companion risk-management guidance that pairs with 42001 and cross-references NIST AI RMF conceptually. <https://www.iso.org/standard/77304.html>
 - **ISO/IEC 22989:2022 — Artificial intelligence concepts and terminology** — the underlying vocabulary standard cited by 42001. <https://www.iso.org/standard/74296.html>
 - **ISO/IEC 5338:2023 — AI system life cycle processes** — the life-cycle standard that Annex A control A.9 (AI system life cycle) is coordinated with. <https://www.iso.org/standard/81118.html>
-- **BSI — ISO/IEC 42001 explainer (accredited body summary)** — accessible overview of the AIMS structure and Annex A control families for readers who cannot access the paid ISO PDF. <!-- needs-research: verify the current BSI (or equivalent accredited-body) summary URL at publication time. --> <https://www.bsigroup.com/en-GB/products-and-services/standards/iso-iec-42001-artificial-intelligence-management-system/>
+- **BSI — ISO/IEC 42001 explainer (accredited body summary)** — accessible overview of the AIMS structure and Annex A control families for readers who cannot access the paid ISO PDF (BSI is the first UKAS-accredited certification body for ISO/IEC 42001). <https://www.bsigroup.com/en-US/products-and-services/standards/iso-42001-ai-management-system/>
 
 ### Related governance and standards cross-references
 
 - **OWASP — Top 10 for LLM Applications** — the surface-level threat taxonomy the safety-scope field maps against. <https://owasp.org/www-project-top-10-for-large-language-model-applications/>
-- **OWASP — Agentic AI Threat Modeling** — the newer OWASP work on agent-shaped threats. <!-- needs-research: verify the exact current title and URL at publication time; the OWASP Agentic project has evolved. --> <https://genai.owasp.org/>
+- **OWASP — Agentic AI – Threats and Mitigations (Agentic Security Initiative, February 2025; v1.1 December 2025)** — the newer OWASP work on agent-shaped threats, with a companion Multi-Agentic System Threat Modeling Guide (April 2025) and the OWASP Top 10 for Agentic Applications 2026. <https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/>
 - **MITRE ATLAS — Adversarial Threat Landscape for AI Systems** — MITRE's tactic / technique catalogue for adversarial attacks against AI systems; a peer taxonomy to OWASP LLM Top 10, useful when the mapping needs a red-team-oriented framing. <https://atlas.mitre.org/>
-- **UK AI Safety Institute — publications** — the UK AISI's public evaluations of frontier models; a reference the `ai-risk-engineer` peer role cites for methodology. <!-- needs-research: verify the AISI's current name — it may have been renamed to "UK AI Security Institute" — and the current publications URL. --> <https://www.aisi.gov.uk/>
+- **UK AI Security Institute — publications** — the UK AISI's public evaluations of frontier models (renamed from "UK AI Safety Institute" to "UK AI Security Institute" in February 2025, retaining the AISI abbreviation); a reference the `ai-risk-engineer` peer role cites for methodology. <https://www.aisi.gov.uk/>
 - **NIST — U.S. AI Safety Institute Consortium (AISIC)** — the U.S. NIST AI Safety Institute's public work programme; a companion the org's governance function tracks. <https://www.nist.gov/aisi>
 
 ## Cross-module and cross-track references
