@@ -1,0 +1,154 @@
+# quiz-01: Feature-Side Evaluation — Offline, Online, and In CI
+
+**Estimated effort:** 20 minutes
+
+A multiple-choice knowledge check covering all five chapters of mod-106. Each question tests the *judgment* taught in the chapter — not recall of wording. Answer first, then read the key at the bottom for the pointer back to the chapter.
+
+---
+
+## Questions
+
+### Q1 — "The suite looked fine, so we lowered the threshold"
+
+A PR weakens a system-prompt clause; the offline suite's `overall_pass_rate` drops from 0.918 to 0.872. The pre-registration file requires `≥ 0.90`. The PR author updates the same pre-registration file in the same PR to require `≥ 0.85`, pointing out that "0.872 is still a reasonable number" and "the threshold was arbitrary anyway." CI goes green. Per chapter 01, what has gone wrong and what is the discipline that prevents it?
+
+- A. Nothing wrong — thresholds are living policy; the PR author is free to tune them as the surface matures.
+- B. **Goalpost drift. The pre-registration rule is that the pass/fail threshold is written down and reviewed *before* the eval is run against the change under test; adjusting the threshold after seeing the result is precisely the failure the discipline is designed to prevent. Pre-registration does not mean the threshold is permanent — it means a threshold change is a reviewed *policy* decision on its own PR, with an explicit justification, ideally made by someone other than the person whose feature-work benefits. Bundling the threshold change with the feature change in one PR collapses the gate: whatever score the feature got becomes the new threshold, and the suite blesses whatever is in front of it.**
+- C. Wrong only because `0.85` is too permissive. If the author had set `0.87` (just below the new score) the PR would have been correctly calibrated.
+- D. The bundling is fine; the real failure is not posting the diff in the PR comment. If the diff were visible, the rest would self-correct.
+
+### Q2 — "It's a 1-to-5 Likert, so it's rigorous"
+
+A new rubric lands under `rubrics/support_reply_v3.md` with four dimensions — *polite*, *policy_compliant*, *actionable*, *concise* — each graded on a `1..5` Likert scale. The rubric header reads: *"5 = excellent, 4 = good, 3 = acceptable, 2 = weak, 1 = poor."* The pre-registration thresholds are set at `≥ 4` for each dimension. Per chapter 01, what is wrong, and what specifically needs to be added before this rubric can gate a PR?
+
+- A. Nothing wrong — four named dimensions and numeric scores is the exact rubric-grading shape the chapter recommends.
+- B. The rubric is fine but the thresholds are too aggressive — relax them to `≥ 3` and the gate will be workable.
+- C. **The rubric is a random number generator. A Likert scale with no anchors — "5 = excellent" tells the judge nothing — gives the judge no concrete decision procedure, so repeated runs disagree, cross-judge agreement collapses, and the score does not measure what the dimension names. The chapter's discipline: three to seven named dimensions, each with a *concrete anchor description* per score level, versioned in the repo, bumped with a suite re-baseline when edited. The rubric becomes gating-grade only when each of {polite, policy_compliant, actionable, concise} has a one-sentence description of what "5 vs. 4 vs. 3 vs. 2 vs. 1" means on that dimension — with a concrete example — so a second reviewer would score the same candidate within ±1 of the judge.**
+- D. The Likert scale is the problem; replace it with a binary pass/fail per dimension and ship.
+
+### Q3 — "The RAG answer regressed — but which part?"
+
+A RAG-heavy support surface's weekly eval shows a single composite "RAG quality" score that fell from 0.88 to 0.79 after a retriever change. The team spends two days debating whether to roll back the retriever, the generation prompt, or both. Per chapter 01, name the specific design choice that produced this debate and the shape of the fix.
+
+- A. The team should have kept the retriever pinned — rolling retriever changes without an A/B test is the failure.
+- B. **The suite scored RAG with one aggregated number instead of the RAG triad's three independent judgements. A drop in *context relevance* with intact *groundedness* and *answer relevance* is a retriever problem (mod-103); a drop in *groundedness* with intact context relevance is a generation problem (mod-102); a drop in *answer relevance* with intact groundedness and context relevance is usually a query-understanding problem. Decomposing is what makes the eval loop actionable — a single "was the answer good?" number cannot tell you whether retrieval or generation broke, and the team ends up guessing. The fix: three separate judges (context relevance, groundedness / faithfulness, answer relevance), each with their own rubric and pre-registered threshold; the PR comment names which of the three moved before anyone opens a rollback.**
+- C. The team should have used only the Faithfulness metric; the other two are peer-role concerns.
+- D. The problem is purely statistical — bigger sample size and the signal resolves itself.
+
+### Q4 — Position bias and the two-run swap
+
+A reviewer argues: "pairwise LLM-as-judge is the state of the art for free-form generation; we score every candidate against the recorded baseline and take the winner." Per chapter 01, name the specific bias this scheme is exposed to and the exact mitigation the chapter prescribes.
+
+- A. No specific bias — pairwise judging is a solved research problem and any current frontier judge handles it correctly.
+- B. Verbosity bias is the only concern; truncate both candidates to the same character length and you are done.
+- C. **Position bias — LLM judges systematically prefer the response shown first, documented across judge models since MT-Bench / Chatbot Arena. The chapter's mitigation is mechanical: run every pairwise comparison *twice with the order swapped* and only count agreements as decisive. A judge whose swap-disagreement rate is high is a judge you cannot trust for gating; the rate itself becomes an output of the harness, not just a hidden property of it. Length bias is a separate control (penalise length in the rubric, truncate to comparable lengths, or at minimum log the length distribution alongside the score) — it stacks with position bias, it does not replace it.**
+- D. Position bias is a property of pairwise judging only; switch to single-answer scoring and no mitigation is needed.
+
+### Q5 — Six fields on a snapshot — or five, or four
+
+A team ships a trace-snapshot harness that captures, for each snapshot, the model ID, the rendered prompt, and the final answer. The lead argues that "retriever config, tool catalogue, decoding params, and feature flags are environmental noise — if we pin the model and the prompt, we have a deterministic fixture." Six months later a retriever config change silently moves every snapshot's score, and the team cannot debug which fixtures are measuring what. Per chapter 02, name the specific discipline that was skipped and why each skipped field matters.
+
+- A. The lead was right in principle — pinning the model and prompt is enough; the drift is a bug in the harness, not the snapshot schema.
+- B. **The chapter's six lineage fields are not a menu. Every snapshot pins (1) *model identity* with a dated/pinned-snapshot provider ID (aliases roll silently); (2) *prompt lineage* — template ID, template hash, rendered hash, and the rendered prompt; (3) *retriever lineage* — retriever ID, index snapshot, query, and the exact chunks with doc IDs and scores (without this, "the RAG regressed" is undebugable); (4) *tool catalogue lineage* — schema versions, tool implementation versions, and recorded tool outputs (a tool that changed output shape between capture and replay is a silent breakage); (5) *decoding config* — temperature, top-p, top-k, max tokens, stop, seed where available (a change in decoding not captured makes the replay a coin flip); (6) *environment / feature flags* — which flags, which A/B arm, which routing decision. A snapshot without these fields is a lower-value artefact; a snapshot with them is a first-class regression fixture whose *diff* between capture and replay is legible to a reviewer.**
+- C. Only decoding and flags are load-bearing; the rest can be reconstructed from the model ID.
+- D. The six fields are overkill for CI; defer to the peer eval-engineering role to maintain them.
+
+### Q6 — "We'll re-issue the retrieval on replay"
+
+A snapshot replay harness is implemented as follows: for every snapshot, re-issue the captured query against the *current* retriever and index, then run the generation against those freshly-retrieved chunks. The engineer argues this is "more honest — we're measuring what the agent would do right now." A PR that only touches the generation prompt now shows scores wobbling across replays, and nobody can tell whether the generation improved or the retrieval shifted. Per chapter 02, name the subtlety and the fix.
+
+- A. The engineer is right — live retrieval is always the honest replay; the wobble is statistical noise and a bigger sample fixes it.
+- B. **Live retrieval conflates two moving parts. If the index has drifted since capture (a document was updated, a chunker was retuned) a replay that scores differently could reflect either a *generation* change or a *retrieval* change — exactly the diagnostic distinction the eval is supposed to preserve. The chapter's workaround: capture the retrieved chunks in the snapshot and offer two replay modes — *live retrieval* (issue the query against the current retriever) and *frozen retrieval* (feed the captured chunks directly to the generation step). A regression that appears under live retrieval but not frozen retrieval is a retrieval-side change; one that appears under both is a generation-side change. For CI gating, default to frozen mode; reserve live for nightly integration tests. The same pattern applies one level up for tool calls — default to tool-call replay against captured outputs, reserve tool-call re-issue for staging-tenant integration tests.**
+- C. Switch entirely to frozen retrieval and never run live replay — only frozen mode gives stable scores.
+- D. The retriever must be versioned in the snapshot; once versioned, live retrieval becomes deterministic.
+
+### Q7 — PII, the "we'll scrub later" trap
+
+An engineer proposes: "ship the trace-to-fixture pipeline fast — we'll commit the raw traces to a private repo and run the PII scrubber as a batch job before the fixtures are used in CI." A tester's first commit lands a trace whose free-text content reads *"I'm managing my MS flare and may be slower this month; can you hold the renewal?"* straight into `fixtures/traces/support/`. Per chapter 02, name the two separate failures stacked in this proposal and the discipline that prevents them.
+
+- A. One failure — the scrubber should have run on commit. Add a pre-commit hook.
+- B. **Two failures stacked. (1) Scrubbing is a three-pass pipeline — field-level minimisation *at capture time* (user IDs, emails, phone numbers, IPs, payment tokens, session IDs replaced with stable hashes or placeholders before the trace ever lands in the fixture store); free-text redaction with a PII detector (Presidio / cloud DLP / `llm-guard`) producing stable typed placeholders (`<PERSON_1>`, `<EMAIL_1>`); and human review before publication. "Scrub later" misses pass 1 entirely and treats pass 3 as optional; the raw trace is already in the repo's history before any scrubbing runs. (2) The example is a *special-category* disclosure — GDPR Article 9 (health) / HIPAA territory. The chapter's default for special-category data is *not to snapshot the trace at all*, even scrubbed — build synthetic-but-realistic fixtures and use production traces only as inspiration. Compliance review, not the applied engineer alone, signs off on exceptions. Scrubbing after the fact also cannot cascade to provider caches, embedding indexes, or audit logs that already saw the raw content.**
+- C. The failure is only jurisdictional — in the US this is fine; only EU customers need the three-pass pipeline.
+- D. The engineer is right; the one bad trace is a user-training problem, not a pipeline problem.
+
+### Q8 — The "shows the product at its best" fixture set
+
+A team's regression fixture set consists of 50 hand-picked traces that showcase the agent's strongest behaviour: well-formed user requests, clean tool outputs, happy-path flows. The weekly suite passes every gate; two incidents in the last quarter — a non-English cohort regression and a long-request edge case — were invisible to the suite until users complained. Per chapter 02, name the anti-pattern and the four-bucket sampling the chapter prescribes.
+
+- A. Fifty is too few — scale to 500 hand-picked happy-path traces and the gaps close.
+- B. **The "vanity sample" anti-pattern — fifty carefully chosen "shows the product at its best" traces pass every gate and catch nothing. The sibling anti-pattern is the oversampled-recent sample (only last week's traces) — tracks whatever bug is currently in production, misses the seasonal and long-tail regressions. The chapter's four buckets, drawn intentionally: (1) *complaints and thumbs-down* (pre-labelled failure candidates — even technically-acceptable outputs attached to negative feedback are worth freezing); (2) *high-blast-radius happy paths* (the five or ten most common request shapes); (3) *the long tail* (stratified by request length, tool-call depth, language, retrieval hit count, and any other axis the surface varies on — the long tail is where distribution shift bites first); (4) *the incident library* (every incident that produced a fix mints one or two frozen traces, tagged `critical` in the pre-registration). A working ratio: roughly 30% complaints, 30% high-frequency happy paths, 30% long-tail, 10% incident library, with 10-20% rotated quarterly and traces whose behaviour is no longer representative deprecated out.**
+- C. The problem is only sampling frequency — run the hand-picked set hourly and the incidents would have been caught sooner.
+- D. The fix is more judges, not more fixtures — add two additional judge models and ensemble their scores.
+
+### Q9 — The all-in-one eval job
+
+A team's eval CI consists of one GitHub Actions job named `eval` that runs the full suite — programmatic checks, judge-and-rubric tier, RAG triad, safety spot checks, and trace-snapshot replay — in sequence, on every PR, regardless of paths touched. Reviewers wait 32 minutes for the job to complete on a typo-only PR to the README. After two months, someone adds `continue-on-error: true` "temporarily" and the team forgets. Per chapter 03, name the two anti-patterns stacked in this setup and the two-track shape that prevents them.
+
+- A. The only issue is the `continue-on-error` flag — remove it and the job is correctly gating.
+- B. **Two anti-patterns stacked. (1) *The all-in-one job* — fast checks and slow checks in the same job means the reviewer waits thirty minutes for a typo fix; eventually someone disables the whole thing, which is exactly what happened. (2) *The optional check* — once `continue-on-error: true` is set, the eval CI exists but does not block merge; the gate is a hallucination. The chapter's fix is structural: *two tracks*. Track A (*fast gate*) runs programmatic checks and a 10-20 fixture canary sub-suite on every PR, every commit, unconditionally, under five minutes; it is what the reviewer waits on. Track B (*deep gate*) runs the full judge-and-rubric tier, the RAG triad, the safety spot checks, and the trace-snapshot replay on relevant paths only (prompts, tools, retriever, agent, eval, fixtures, model config), under thirty minutes; it is what blocks merge. Both tracks post results to the PR; neither is `continue-on-error`. Secrets are scoped to the deep gate so forks cannot spend the judge budget.**
+- C. The real fix is faster CI runners — get the whole suite under five minutes and the two-track distinction is unnecessary.
+- D. The fix is manual: reviewers should learn to skip the eval check on README-only PRs.
+
+### Q10 — Judge-on-same-model
+
+A team's rubric grader is configured as `judge_model = claude-opus-4-7` and the model under test is also `claude-opus-4-7`. A reviewer argues: "it's the strongest model we have access to — of course it's the judge; using a weaker judge would be worse." Per chapter 01 and chapter 03, what specific bias is uncontrolled in this configuration and what discipline prevents it?
+
+- A. No bias — using the same model family for judge and candidate is fine so long as the judge sees a different prompt.
+- B. The only issue is cost — running the judge on the strongest model is expensive; drop to a cheaper judge for budget reasons.
+- C. **Self-preference bias — judges systematically prefer their own model family's outputs. When the judge and the candidate are the same model, self-preference goes uncorrected and the score reflects "the model's opinion of its own outputs" rather than a defensible quality signal. The chapter's disciplines: pin a *different* judge (typically a stronger model than the one under test — `claude-opus-4-8` judging a `claude-opus-4-7` candidate, not the other way around); make the pin explicit in the pre-registration file with a `pin_expires` date so a provider's silent alias-roll (the next failure mode — chapter 04) does not creep in; log the judge model ID and the judge prompt hash on every score. The chapter names this anti-pattern explicitly ("the judge on the same model as the candidate") alongside the other five CI anti-patterns.**
+- D. Self-preference bias is documented only for pairwise comparison; rubric grading is immune.
+
+### Q11 — "The scores dropped — the feature regressed"
+
+A weekly on-call dashboard shows the median rubric score on the support surface fell from 0.88 to 0.81 over the last ten days, with no deploy in the window. The PM is paged, a rollback is proposed, the applied engineer blocks the rollback and says "wait — before we touch the feature, check the judge." Per chapter 04, name the three instruments the applied engineer uses to distinguish "the feature got worse" from "the judge got easier / harder," and in what order they are read.
+
+- A. The applied engineer is wrong — a 7-point drop in the median is always a feature regression; roll back immediately.
+- B. **Three instruments, in order. (1) *The judge pin* — the pre-registration file names a dated judge model ID and a judge prompt hash, with an explicit `pin_expires` date; every trace in the online store carries `judge_model_id` and `judge_prompt_hash` alongside its score. The first question is whether either field changed in the window; the three ways this happens are a provider silently rolling the alias, the team upgrading the judge deliberately without re-baselining, or a rubric-prompt edit that nobody treated as a suite version bump. (2) *The fixed calibration panel* — a permanent set of 30-50 fixtures with human-authored ground-truth scores (owned by the peer eval-engineering role or produced in a one-time joint effort). Re-score the panel under the current judge and under the candidate judge; the delta against human ground-truth is published. A judge whose calibration-panel disagreement moved by more than a documented threshold is not a drop-in replacement — scores under it are not comparable to prior scores. (3) *Parallel-judge shadow scoring* — during any judge upgrade window (typically two weeks), both old and new judge score every sampled trace; the dashboard reads the old judge; alerts fire off the old judge; the new judge becomes authoritative only after the calibration panel agrees. Each instrument is visible on the online loop's dashboards (chapter 05), so the reviewer sees the same evidence the applied engineer is reading. The rollback happens only if all three instruments clear the judge of blame.**
+- C. The instrument is a single one — rescore the panel; everything else follows from the panel's output.
+- D. Judge drift is a peer-role concern; the applied engineer defers the entire question to the eval-engineering peer.
+
+### Q12 — "Let's just run the eval on live production"
+
+A teammate argues: "the staging environment doesn't match prod — the tool backends are slower, the retrieval index is a week stale, and the scrubber is imperfect. Let's run the offline suite against a 1% sample of real production traffic every night and use the scores as the source of truth." Per chapter 02 (anti-patterns) and chapter 04 (online loop), what is wrong with this proposal and what is the correct architectural split?
+
+- A. The teammate is right — production is the gold-standard sample; representative metrics are worth the engineering cost.
+- B. **Wrong. "Prod-tenant replay" is a named anti-pattern (chapter 02): every replay is a real agent run against real users' real data — side effects land, tool calls execute, refunds get issued, emails go out. That is not evaluation; it is a controlled outage with a different label. The correct split: (a) the *offline suite* runs against a staging copy of the production backend (or against captured tool outputs in frozen replay) — reset per task, state snapshots compared against expected state; (b) representativeness is solved at the *task-sourcing* layer, not the environment layer — the four-bucket sampling (complaints, happy paths, long tail, incident library) from chapter 02 freezes real user patterns as fixtures with PII scrubbed. (c) The *sampled online loop* (chapter 04) separately scores 0.5-5% of live traffic for quality / safety / cost / latency — but it is observing, not executing a replay. Running the offline suite against prod collapses this split and sacrifices users to make the metric shinier. If staging is not representative, fix staging; do not point the eval at real users.**
+- C. Wrong only for write-heavy surfaces; read-only surfaces can eval on production safely.
+- D. Wrong because 1% is too small a sample; raise to 10% and the metric becomes trustworthy.
+
+### Q13 — "We'll put every metric on the PM's dashboard"
+
+A new PM joins the team and asks for "full visibility" into the support-agent's quality. The applied engineer puts together a single Grafana page with forty charts: headline quality trend, per-persona quality trend, feedback rate, judge disagreement rate, position-bias measurement, retriever recall@k, p99 latency in milliseconds, per-tool-call token counts, cost per request, and 31 others. The PM looks at it once and never again. Per chapter 05, name the specific anti-pattern and the chapter's rule for what belongs on the PM dashboard versus the on-call and safety-reviewer dashboards.
+
+- A. The PM is wrong — "full visibility" is the correct brief and the applied engineer's job is to deliver every metric the PM might need.
+- B. The failure is aesthetic — split the 40 charts across five tabs and the PM will engage.
+- C. **The "one-dashboard-for-everyone" anti-pattern. The PM, the on-call engineer, and the safety reviewer each read for a different question at a different cadence with a different tolerance for detail; a shared dashboard with 40 charts has 30 charts each persona ignores, and nobody notices when the two charts they care about drift. The chapter's rule is three separately-designed dashboards on one substrate, each in the tool the persona already uses. The PM dashboard is chart-first, five panels, weekly cadence: (1) headline quality trend with release annotations, (2) per-persona quality trend, (3) feedback rate (thumbs up/down), (4) volume and adoption, (5) cost-per-successful-outcome (unit economics, not token spend). Explicitly *not* on the PM dashboard: judge disagreement rates, position-bias measurements, retriever recall@k, p99 latency in ms, per-tool-call token counts — all important, none of which the PM can act on; they belong on the on-call dashboard. Artefact-oriented material (failing prompts, model outputs, guardrail activation detail) belongs on the safety-reviewer dashboard. Meet each persona where they already look.**
+- D. The failure is infrastructure — Grafana is the wrong tool for a PM; migrate the same 40 charts to Looker and the PM will engage.
+
+### Q14 — "We'll build our own judge-vs-human calibration surface"
+
+A newly-hired applied engineer proposes: "the peer eval-engineering team is busy — let's build our own judge-vs-human calibration heatmap on top of our online loop, so we can trust our own numbers." Per chapter 05, name the specific anti-pattern and the chapter's rule for how the applied engineer's dashboards relate to the peer eval-engineering / model-evaluation-engineer / ai-safety-engineer roles' dashboards.
+
+- A. The newly-hired engineer is right — owning the full stack is the applied engineer's job; duplicating is fine if the peer team is a bottleneck.
+- B. **The "peer-role territory grab" anti-pattern. Four dashboards explicitly belong to the peer eval / safety-engineering roles and should be built (or borrowed) *by them*, not duplicated at the applied-engineer altitude: (1) the judge-vs-human calibration heatmap (per rubric dimension, LLM-judge vs. human-grader agreement over time — the peer role's core methodology surface); (2) bootstrap-CI and sequential-test overlays on top of every quality metric (the applied engineer looks at the median, the peer role looks at the confidence bound, and launch decisions that hinge on statistical significance defer to the peer read); (3) judge-model behavioural characterisation (position-bias / length-bias / self-preference per judge model over time — the peer role publishes, the applied engineer reads and pins); (4) the comprehensive safety-benchmark surface (the applied engineer's safety-spot-check panel is intentionally small — mode 5 from chapter 01 — and the full benchmark runs live with the peer role). The chapter's rule: a documented dependency — the peer role's dashboards are linked, their assumptions are noted, their contact rotation is named. The right move is not to duplicate; the right move is to defer, link, and name the dependency. A small applied team that burns a month on a bad-quality version of the peer role's already-built work ends up with two contradictory sources of truth and no time to do the applied work.**
+- C. The engineer is right; just use a different name (e.g. "feature-side calibration") to avoid stepping on the peer team.
+- D. The engineer is wrong only because the heatmap format is dated; build a scatter plot instead.
+
+---
+
+## Answer key
+
+- **Q1 → B.** Chapter 01 §"Pre-registration: writing thresholds down BEFORE looking at results." Pre-registration does not mean permanent; it means a threshold change is a reviewed policy change, not a per-PR fudge, ideally made by someone other than the person whose feature-work benefits.
+- **Q2 → C.** Chapter 01 §"Mode 2 — Rubric grading" ("A Likert scale with no anchors is a random number generator"). Three to seven named dimensions, each with a *concrete anchor description* per score level; versioned in the repo; bumped with a re-baseline when edited.
+- **Q3 → B.** Chapter 01 §"Mode 4 — RAG triad (context / answer / question)" ("Why decomposing matters"). The triad — context relevance, groundedness / faithfulness, answer relevance — is the only way to tell which part of the RAG stack regressed; aggregating loses the signal the decomposition is supposed to give you.
+- **Q4 → C.** Chapter 01 §"Mode 1 — LLM-as-judge, with position and length controls" ("Position bias"). The MT-Bench / Chatbot Arena finding is named explicitly; the mitigation is mechanical (run every comparison twice with order swapped, count only agreements as decisive, publish the swap-disagreement rate).
+- **Q5 → B.** Chapter 02 §"Lineage: the six fields every snapshot pins." All six fields are required; the chapter spells out why each is load-bearing and what breaks without it ("the fixture regressed" becomes undebugable).
+- **Q6 → B.** Chapter 02 §"Replay: how the fixture actually runs" ("Retriever pinning vs. re-issuing" and "Tool-call replay vs. tool-call re-issue"). Default to frozen replay for CI gating; keep live replay as a diagnostic / nightly integration test.
+- **Q7 → B.** Chapter 02 §"PII scrubbing: the non-optional step" (three-pass pipeline — field minimisation, free-text redaction, human review — plus the special-category-data exception and deletion-request cascade) and §"Anti-patterns," anti-pattern 3 ("PII in fixtures"). Special-category data defaults to synthetic-first.
+- **Q8 → B.** Chapter 02 §"Sampling: which traces to freeze" (the four buckets, the working 30/30/30/10 ratio, 10-20% quarterly rotation) and the two sampling anti-patterns ("the vanity sample" and "the oversampled-recent sample") named in the same section.
+- **Q9 → B.** Chapter 03 §"The two-track CI shape" (fast gate < 5 min unconditional, deep gate < 30 min path-triggered) and §"Anti-patterns," anti-patterns 1 ("The optional check") and 2 ("The all-in-one job"). Secrets scoped to the deep gate is also in §"The CI integration: what the yaml looks like."
+- **Q10 → C.** Chapter 01 §"Mode 1 — LLM-as-judge" ("Other controls worth naming without dwelling on: self-preference...") and Chapter 03 §"Anti-patterns," anti-pattern 4 ("The judge on the same model as the candidate"). The pin with an expiry comes from chapter 04 §"Judge drift" — the next step in the discipline after picking a different judge.
+- **Q11 → B.** Chapter 04 §"Judge drift: the failure mode nobody catches on time" ("The drift-detection design" — three instruments: the judge pin, the fixed calibration panel, parallel-judge shadow scoring) and §"The re-baselining protocol." Dashboards from chapter 05 make the evidence legible.
+- **Q12 → B.** Chapter 02 §"Anti-patterns," anti-pattern 2 ("Prod-tenant replay"); chapter 04 §"Why offline eval is not enough" (online loop as a *scoring* layer over sampled live traces, not a replay layer); and the broader chapter-04 sampling discipline. Representativeness is solved at the task-sourcing layer (chapter 02's four buckets), not by running the suite against live traffic.
+- **Q13 → C.** Chapter 05 §"The PM dashboard" (five panels; what NOT to put on the PM dashboard), §"The on-call engineer dashboard," §"The safety reviewer dashboard," and §"Anti-patterns," anti-pattern 1 ("The one-dashboard-for-everyone"). Three views, one substrate, each in the tool the persona already uses.
+- **Q14 → B.** Chapter 05 §"The peer-role dashboards this chapter does NOT build" (the four explicitly deferred dashboards and the "don't duplicate" discipline) and §"Anti-patterns," anti-pattern 5 ("The peer-role territory grab"). The applied engineer's dashboards *read from* the peer role's surfaces; they do not rebuild them.

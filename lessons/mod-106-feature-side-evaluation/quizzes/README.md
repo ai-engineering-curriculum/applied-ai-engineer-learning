@@ -1,3 +1,3 @@
 # Feature-Side Evaluation: Offline, Online, and In CI quizzes
 
-Authored under the autonomous fill-in loop.
+- [quiz-01 — Feature-Side Evaluation: Offline, Online, and In CI](quiz-01-feature-side-evaluation.md). 8–12 multiple-choice questions covering all five chapters of mod-106. Tests the judgment taught in each chapter — pre-registration discipline, rubric anchoring, RAG-triad decomposition, position-bias controls, snapshot lineage + PII scrubbing, four-bucket sampling, the two-track CI shape, judge-model self-preference, the three judge-drift instruments, the staging-not-production rule, and the three-persona dashboard split (plus the four peer-role dashboards the applied engineer defers).
