@@ -1,3 +1,3 @@
 # Guardrails and Safety on the Product Surface quizzes
 
-Authored under the autonomous fill-in loop.
+- [quiz-01 — Guardrails and Safety on the Product Surface](quiz-01-guardrails-and-safety-on-the-surface.md). 14 multiple-choice questions covering all five chapters of mod-107. Tests the judgment taught in each chapter — the four moderation points and the two-layer provider / classifier split, streaming patterns, combining-policy + FP/FN-report discipline, the four defensive layers against injection, marker escaping vs. transport-level role separation, the free-text-fallback anti-pattern on structured output, the tracer-as-data-leak-channel framing with the four scrubbing points, unkeyed hashes vs. HMAC vs. tokenisation, the per-feature tool allow-list + human-side confirmation gate, the three per-tenant / per-user cap scopes, refusal-rate drift triage, the written safety policy, and the five load-bearing properties of an OWASP mapping entry.
