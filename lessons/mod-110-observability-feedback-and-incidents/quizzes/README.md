@@ -1,3 +1,3 @@
-# Observability, User Feedback, and Incident Response for LLM Features quizzes
+# Quizzes for mod-110-observability-feedback-and-incidents (Observability, User Feedback, and Incident Response for LLM Features)
 
-Authored under the autonomous fill-in loop.
+- [quiz-01 — Observability, User Feedback, and Incident Response for LLM Features](quiz-01-observability-feedback-and-incidents.md). Fourteen multiple-choice questions covering all five chapters: the OTel GenAI + OpenInference span vocabulary and the unit-of-work rule (chapter 01); head + tail sampling composition, the PII scrub matrix at the export boundary, and the trace budget (chapter 02); three-signal feedback capture, dedup order, and the expert-review noise filter (chapter 03); the six LLM failure modes with specific focus on judge drift and guardrail FP spike reversibility (chapter 04); and the per-feature status page / on-call runbook disciplines and the platform-interfaces split with `ai-infra-mlops` (chapter 05). Answer key at the bottom with a one-to-two-sentence explanation per question pointing back to the originating chapter.
