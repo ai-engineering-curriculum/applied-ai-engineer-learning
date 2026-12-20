@@ -2,7 +2,7 @@
 
 AI Engineering Curriculum · Level 30 · [learning](https://github.com/ai-engineering-curriculum/applied-ai-engineer-learning) · [solutions](https://github.com/ai-engineering-curriculum/applied-ai-engineer-solutions)
 
-_Generated 2026-12-13 by `aicg org completeness`._
+_Generated 2026-12-20 by `aicg org completeness`._
 
 **Overall: 100%**
 
@@ -18,13 +18,13 @@ _Generated 2026-12-13 by `aicg org completeness`._
 | `mod-101-applied-ai-foundations-and-feature-design` | ✅ Complete | 23,726 | 5 | 4 | — | 4/4 |
 | `mod-102-production-prompting-and-structured-outputs` | ✅ Complete | 29,564 | 5 | 5 | — | 5/5 |
 | `mod-103-rag-integration-in-product` | ✅ Complete | 32,059 | 5 | 4 | — | 4/4 |
-| `mod-104-tool-calling-and-orchestration` | ✅ Complete | 28,294 | 5 | 5 | — | 5/5 |
-| `mod-105-shipping-product-agents` | ✅ Complete | 31,562 | 5 | 5 | — | 5/5 |
-| `mod-106-feature-side-evaluation` | ✅ Complete | 24,660 | 5 | 5 | — | 5/5 |
-| `mod-107-guardrails-and-safety-on-the-surface` | ✅ Complete | 27,980 | 5 | 5 | — | 5/5 |
-| `mod-108-model-routing-and-provider-selection` | ✅ Complete | 23,038 | 5 | 5 | — | 5/5 |
-| `mod-109-cost-latency-slos-for-llm-features` | ✅ Complete | 22,350 | 5 | 5 | — | 5/5 |
-| `mod-110-observability-feedback-and-incidents` | ✅ Complete | 27,555 | 5 | 5 | — | 5/5 |
+| `mod-104-tool-calling-and-orchestration` | ✅ Complete | 40,441 | 5 | 5 | — | 5/5 |
+| `mod-105-shipping-product-agents` | ✅ Complete | 47,331 | 5 | 5 | — | 5/5 |
+| `mod-106-feature-side-evaluation` | ✅ Complete | 43,823 | 5 | 5 | — | 5/5 |
+| `mod-107-guardrails-and-safety-on-the-surface` | ✅ Complete | 48,096 | 5 | 5 | — | 5/5 |
+| `mod-108-model-routing-and-provider-selection` | ✅ Complete | 44,780 | 5 | 5 | — | 5/5 |
+| `mod-109-cost-latency-slos-for-llm-features` | ✅ Complete | 44,032 | 5 | 5 | — | 5/5 |
+| `mod-110-observability-feedback-and-incidents` | ✅ Complete | 53,361 | 5 | 5 | — | 5/5 |
 | `mod-111-shipping-experimenting-and-rollbacks` | ✅ Complete | 26,911 | 5 | 5 | — | 5/5 |
 | `mod-112-owning-an-applied-ai-feature-end-to-end` | ✅ Complete | 34,904 | 6 | 5 | — | 5/5 |
 
