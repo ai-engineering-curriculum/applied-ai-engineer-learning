@@ -186,8 +186,8 @@ Curated primary sources for the topics covered across the five chapters. Provide
 - **Shankar et al. — *Who Validates the Validators?*** (re-cited) — a working reference for the applied-engineer's calibration-panel workflow. `https://arxiv.org/abs/2404.12272`.
 - **Anthropic — Model deprecation policy** — the provider-side contract for how long a pinned judge model stays available. `https://platform.claude.com/docs/en/about-claude/model-deprecations`.
 - **OpenAI — Deprecations** — the parallel contract for OpenAI-hosted judge models. `https://platform.openai.com/docs/deprecations`.
-- **Google — Gemini model deprecations** — the parallel contract for Google-hosted judge models. `https://ai.google.dev/gemini-api/docs/models/deprecations`. <!-- needs-research: confirm URL. -->
-- **Hamel Husain — LLM Eval Cookbook: judge drift section** — practitioner notes on judge upgrades. `https://hamel.dev/blog/posts/evals/`. <!-- needs-research: pin the specific post that covers judge drift. -->
+- **Google — Gemini model deprecations** — the parallel contract for Google-hosted judge models. `https://ai.google.dev/gemini-api/docs/deprecations`.
+- **Hamel Husain — *Creating a LLM-as-a-Judge That Drives Business Results*** — practitioner notes on judge calibration and the periodic re-alignment work judge upgrades trigger. `https://hamel.dev/blog/posts/llm-judge/`.
 
 ### Alerting and on-call substrate
 
@@ -199,9 +199,9 @@ Curated primary sources for the topics covered across the five chapters. Provide
 
 ### Cost accounting for eval spend
 
-- **OpenAI — Usage dashboard and cost API** — provider-side spend visibility for the judge budget. `https://platform.openai.com/docs/guides/production-best-practices/setting-up-your-organization`. <!-- needs-research: confirm URL. -->
-- **Anthropic — Usage and cost tracking** — parallel provider-side surface. `https://docs.anthropic.com/en/docs/build-with-claude/token-counting`. <!-- needs-research: confirm URL. -->
-- **OpenMeter / Helicone / Portkey** — third-party LLM cost-tracking surfaces sometimes used alongside the eval-runner store. `https://www.openmeter.io/`, `https://www.helicone.ai/`, `https://portkey.ai/`. <!-- needs-research: confirm current URLs. -->
+- **OpenAI — Usage dashboard and cost API** — provider-side spend visibility for the judge budget. `https://platform.openai.com/docs/api-reference/usage/costs_object`.
+- **Anthropic — Token counting** — parallel provider-side surface for estimating spend before dispatch. `https://platform.claude.com/docs/en/build-with-claude/token-counting`.
+- **OpenMeter / Helicone / Portkey** — third-party LLM cost-tracking surfaces sometimes used alongside the eval-runner store. `https://openmeter.io/`, `https://www.helicone.ai/`, `https://portkey.ai/`.
 
 ## Chapter 05 — Cross-persona feature dashboards
 
@@ -216,8 +216,8 @@ Curated primary sources for the topics covered across the five chapters. Provide
 
 ### Dashboard design references
 
-- **Stephen Few — *Information Dashboard Design*** — the canonical practitioner book on dashboard design, applicable across personas. Not free; well worth the price. `https://www.perceptualedge.com/library.php`. <!-- needs-research: confirm current publisher URL. -->
-- **Nielsen Norman Group — Dashboard design articles** — practitioner reference on chart legibility, scanning patterns, and drill-down design. `https://www.nngroup.com/topic/dashboards/`. <!-- needs-research: confirm URL. -->
+- **Stephen Few — *Information Dashboard Design*** — the canonical practitioner book on dashboard design, applicable across personas. Not free; well worth the price. `https://www.perceptualedge.com/library.php`.
+- **Nielsen Norman Group — *Dashboards: Making Charts and Graphs Easier to Understand*** — practitioner reference on chart legibility, scanning patterns, and drill-down design. `https://www.nngroup.com/articles/dashboards-preattentive/`.
 - **Google SRE Book — Being on-call** — the reader-persona framing for the on-call dashboard. `https://sre.google/sre-book/being-on-call/`.
 - **Google SRE Workbook — Alerting on SLOs** — the framing that ties the on-call dashboard to SLO burn. `https://sre.google/workbook/alerting-on-slos/`.
 
@@ -229,10 +229,10 @@ Curated primary sources for the topics covered across the five chapters. Provide
 
 ### Peer-role dashboards this chapter explicitly does NOT build
 
-- **Bootstrap CIs / sequential testing** — Efron & Tibshirani, *An Introduction to the Bootstrap* is the canonical reference. `https://www.crcpress.com/An-Introduction-to-the-Bootstrap/Efron-Tibshirani/p/book/9780412042317`. <!-- needs-research: confirm current publisher URL. -->
-- **Sequential testing in A/B experiments** — Johari et al., *Peeking at A/B Tests: Why It Matters, and What to Do About It* (KDD 2017) — the peer role's reference for sequential-test math. `https://dl.acm.org/doi/10.1145/3097983.3097992`. <!-- needs-research: confirm URL. -->
+- **Bootstrap CIs / sequential testing** — Efron & Tibshirani, *An Introduction to the Bootstrap* is the canonical reference. `https://www.routledge.com/An-Introduction-to-the-Bootstrap/Efron-Tibshirani/p/book/9780412042317`.
+- **Sequential testing in A/B experiments** — Johari et al., *Peeking at A/B Tests: Why It Matters, and What to Do About It* (KDD 2017) — the peer role's reference for sequential-test math. `https://dl.acm.org/doi/10.1145/3097983.3097992`.
 - **Judge-vs-human calibration heatmaps** — Cohen's kappa, Krippendorff's alpha, and the practitioner literature the peer role owns. `https://en.wikipedia.org/wiki/Cohen%27s_kappa`, `https://en.wikipedia.org/wiki/Krippendorff%27s_alpha`.
-- **Comprehensive safety benchmarks** — HELM, MLCommons AILuminate, and the peer eval role's benchmark surface. `https://crfm.stanford.edu/helm/`, `https://mlcommons.org/benchmarks/ai-safety/`. <!-- needs-research: confirm AILuminate URL. -->
+- **Comprehensive safety benchmarks** — HELM, MLCommons AILuminate, and the peer eval role's benchmark surface. `https://crfm.stanford.edu/helm/`, `https://ailuminate.mlcommons.org/benchmarks/`.
 
 ## Standards and topics previewed here, owned in other modules
 
